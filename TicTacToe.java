@@ -3,13 +3,14 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC1–UC6 combined:
+ * UC1–UC7 combined:
  * - UC1: Initialize and display empty board
  * - UC2: Random toss to decide first player and assign symbols
  * - UC3: Read user slot input
  * - UC4: Convert slot to row/column indices
  * - UC5: Validate move (bounds + emptiness)
  * - UC6: Place move on the board
+ * - UC7: Computer makes a random valid move
  */
 public class TicTacToe {
 
@@ -27,7 +28,7 @@ public class TicTacToe {
         tossAndAssignSymbols();
         displayTossResult();
 
-        // UC3: Read user input slot
+        // UC3: Human move
         int slot = getUserSlot();
         System.out.println("Slot entered: " + slot);
 
@@ -40,12 +41,16 @@ public class TicTacToe {
         if (isValidMove(row, col)) {
             // UC6: Place move
             placeMove(row, col, humanSymbol);
-            System.out.println("Move placed!");
+            System.out.println("Human move placed!");
         } else {
             System.out.println("Invalid move!");
         }
 
-        // Show updated board
+        printBoard();
+
+        // UC7: Computer move
+        computerMove();
+        System.out.println("Computer move placed!");
         printBoard();
     }
 
@@ -125,5 +130,22 @@ public class TicTacToe {
     // UC6: Place move
     static void placeMove(int row, int col, char symbol) {
         board[row][col] = symbol;
+    }
+
+    // UC7: Computer move
+    static void computerMove() {
+        Random random = new Random();
+        int slot, row, col;
+
+        while (true) {
+            slot = random.nextInt(9) + 1; // 1–9
+            row = getRowFromSlot(slot);
+            col = getColFromSlot(slot);
+
+            if (isValidMove(row, col)) {
+                placeMove(row, col, computerSymbol);
+                break;
+            }
+        }
     }
 }
