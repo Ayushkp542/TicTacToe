@@ -3,12 +3,13 @@ import java.util.Scanner;
 
 /**
  * TicTacToe
- * UC1–UC5 combined:
+ * UC1–UC6 combined:
  * - UC1: Initialize and display empty board
  * - UC2: Random toss to decide first player and assign symbols
  * - UC3: Read user slot input
  * - UC4: Convert slot to row/column indices
  * - UC5: Validate move (bounds + emptiness)
+ * - UC6: Place move on the board
  */
 public class TicTacToe {
 
@@ -37,8 +38,9 @@ public class TicTacToe {
 
         // UC5: Validate move
         if (isValidMove(row, col)) {
-            board[row][col] = humanSymbol;
-            System.out.println("Move accepted!");
+            // UC6: Place move
+            placeMove(row, col, humanSymbol);
+            System.out.println("Move placed!");
         } else {
             System.out.println("Invalid move!");
         }
@@ -118,5 +120,10 @@ public class TicTacToe {
             return false;
         }
         return board[row][col] == '-';
+    }
+
+    // UC6: Place move
+    static void placeMove(int row, int col, char symbol) {
+        board[row][col] = symbol;
     }
 }
